@@ -6,6 +6,10 @@
 - A *data type* is the kind of value you store.
 
   - Number
+      
+      - Infinity
+
+      - NaN
 
   - String
 
