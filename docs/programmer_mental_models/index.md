@@ -48,3 +48,9 @@ Progrmming plans and discourse rules.
 [W3C](https://www.w3.org/)
 
 # [CSS Mental Model](../language/css/best_practice.md)
+
+# References
+
+- [Google Books List: Programmer Mental Model](https://google.com/books/library/4is-42nORlLNQ6so3Dyxjw?hl=en)
+
+- Van Roy, P., Haridi, S. (2004). Concepts, Techniques, and Models of Computer Programming. India: Prentice-Hall.
