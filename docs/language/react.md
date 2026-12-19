@@ -17,3 +17,58 @@ Expo (2016+)
 ```
 
 Expo 编译成 Web 时，是把 React Native 代码通过 react-native-web 转译成 React DOM 能渲染的组件。
+
+
+# {...x} in JSX is not the same syntax as {...x} in plain JavaScript code (same concept, different grammar slot.)
+```JavaScript
+      <Greeting {...x}/>
+      <Greeting {name: "x"}/>
+```
+
+these expressions are not equal. spread syntax in JSX and plain JS live in two different syntactic positions with different rules.
+
+- Plain JavaScript: { ...x } is a primary expression (an object literal). You can assign it, return it, pass it to functions, or nest it anywhere an expression is expected.
+
+- JSX: <Greeting {...x}/> is a JSXSpreadAttribute inside an opening tag. You can't do const y = {...x} inside JSX tags or use it as a standalone expression like return {...x}.
+
+
+# SSR(Server Side Rendering)
+With the advent of single-page applications, an updated approach to server-side scripting was introduced, known as [server-side rendering](https://en.wikipedia.org/wiki/Server-side_scripting#Server-side_rendering). With server-side rendering, static HTML can be sent from the server to the client, and client-side JavaScript then makes the web page dynamic by attaching event handlers to the HTML elements in a process called hydration. 
+
+SSR means React components are rendered into HTML on the server before the response is sent to the browser.
+
+## What is [server-side scripting](https://en.wikipedia.org/wiki/Server-side_scripting#Server-side_rendering)
+Server-side scripting is a technique used in web development which involves employing scripts on a web server which produces a response customized for each user's (client's) request to the website.
+## What is  [hydration](https://en.wikipedia.org/wiki/Hydration_(web_development))
+hydration or rehydration is a technique in which client-side JavaScript converts a web page that is static from the perspective of the web browser, delivered either through static rendering or server-side rendering, into a dynamic web page by attaching event handlers to the HTML elements in the DOM.
+
+
+In other words:
+
+- SSR: Generate initial HTML.
+
+- Hydration: Attach React's event handlers and client-side behavior to the existing HTML.
+
+- CSR: Subsequent interactions can be handled entirely in the browser.
+# Question
+### seems like **Hydration** is client side scripting?
+Why does hydration need to happen on the client? Because the browser owns the interactive environment.
+
+The server can generate html code or DOM, But the server cannot attach a functioning browser click handler to that HTML.
+
+The browser must execute JavaScript to establish the interaction.
+
+This is why hydration is client-side scripting.
+
+| Feature | CSR | SSR + Hydration |
+|---|---|---|
+| Initial HTML | Mostly empty shell | Pre-rendered content |
+| Initial rendering | Browser | Server |
+| React execution | Client | Server and client |
+| DOM creation | Client creates DOM | Client reuses existing DOM |
+| Event handling | Client | Client |
+| Initial content visibility | After JS rendering | Before hydration completes |
+
+
+
+
