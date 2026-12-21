@@ -71,4 +71,31 @@ This is why hydration is client-side scripting.
 
 
 
+# kebab case VS. camel case
+While CSS property names are typically written in kebab case, like `font-size`, React's inline styles use camel case, like `fontSize`.
+
+# why does the React need `key`
+in practice `.map()` is the most common reason you need key—though the rule is actually about arrays, not `.map()` itself.
+
+# `useState()`
+## `setFunction` can accept two different types of arguments
+- A direct value (the next state):
+
+```shell
+setUser({ name: 'Alice', age: 25 });
+```
+
+You pass the exact new value you want to overwrite the state with.
+
+Direct value is simpler when the new state does not depend on the previous state
+
+- An updater function:
+
+```shell
+setUser((prevUser) => ({ ...prevUser, age: 26 }));
+```
+
+Updater function is safer when the new state does depend on the previous state
+
+
 
