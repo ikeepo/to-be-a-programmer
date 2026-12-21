@@ -97,5 +97,38 @@ setUser((prevUser) => ({ ...prevUser, age: 26 }));
 
 Updater function is safer when the new state does depend on the previous state
 
+## Is React state immutable because of a Virtual DOM constraint?
+State immutability in React is mainly a change-detection, scheduling, and concurrency design choice, with the Virtual DOM only benefiting indirectly.
+
+Virtual DOM: Compares trees to minimize real DOM writes; doesn't strictly forbid mutation. immutability does touch rendering.
+
+Immutability: Makes `Object.is` change checks cheap, preserves render snapshots for batching/concurrency, and prevents subtle aliasing bugs.
+
+`Object.is(a, b)` is a built-in JavaScript method that determines whether two values are the same value. It behaves almost identically to strict equality (===), with two edge-case differences—and in React, it is the exact comparison algorithm used for state updates and Hook dependency arrays.
+
+## Why shouldn't you mutate an array in React state directly
+- Model1: `Object.is(reference equality)`
+
+Using Object.is (reference equality) explains why mutating an array can silently prevent a re-render, while React's snapshot and concurrency model explains why mutation is unsafe even when a re-render does happen.
+
+- Model2: `Snapshot Integrity & Render Purity`
+
+React's immutable-snapshot + interruptible-render model is cost-effective (in a specific sense).
+
+React's architecture prioritizes responsiveness and correctness under change, it does not have a runtime "mutation detector" that explicitly ignores mutated state.
+
+## What is snapshot in React?
+Snapshot is simply the fixed values bound to a single render pass—enforced by JavaScript closures and React's internal Fiber slots.
+
+- Fiber Slot 
+
+A Fiber is an internal object representing one component instance (or DOM node) and its work state. Inside a function component's Fiber, React stores its Hooks as a linked list of nodes (`memoizedState` → `.next` → `.next`), and people often casually call each node/field in that chain a slot
+
+- Snapshot is a conceptual view of the values read during one execution of your component function
+
+There is no single snapshot object containing every state in your component.
 
 
+
+## What triggers a Re-Render in React?
+React does not continuously watch variables or poll the DOM for changes. Re-renders are event-driven—something must explicitly enqueue work on a Fiber
