@@ -30,6 +30,7 @@ Ctrl + r
 | `j`     | Move cursor down                         |
 | `k`     | Move cursor up                     |
 | `?` | Open keybind map |
+| `a` | add new file or folder(end with `/`) |
 
 - How can I set the javascript folder as the current working directory in Neovim's file explorer?
 

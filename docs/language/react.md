@@ -132,3 +132,57 @@ There is no single snapshot object containing every state in your component.
 
 ## What triggers a Re-Render in React?
 React does not continuously watch variables or poll the DOM for changes. Re-renders are event-driven—something must explicitly enqueue work on a Fiber
+
+a New Render Pass starts only when scheduled via a state/update API, and updates can batch;
+
+Calling setState enqueues an update into that Hook's queue and schedules render work;
+
+Think of update queues as the mechanism for state-Hook-driven transitions, with setState and dispatch as the two main callers.
+
+# Does a React `ref` act as a shortcut for DOM `id` lookups
+A ref bypasses string IDs and global DOM lookups altogether by wiring directly into React's Fiber commit phase.
+
+`id` (string lookup): Lives in a global document namespace, requires querying the `DOM (document.getElementById)`, and can collide if the same component renders multiple times on a page.
+
+`ref` is component/Fiber scoped, Once ref.current points to a real DOM node (after the commit phase), you can call imperative DOM methods or mutate DOM properties directly—outside of React's normal render-and-diff cycle..
+
+Once `ref.current` points to a real DOM node (after the commit phase), you can call imperative DOM methods or mutate DOM properties directly—outside of React's normal render-and-diff cycle.
+
+# An `effect` is anything that happens outside the component rendering process. 
+That is, anything React does not handle directly as part of rendering the UI.
+
+`useEffect` lets you run a function after the component renders or updates
+
+## When is a React Effect cleanup function triggered?
+a cleanup function (the function returned from `useEffect` or `useLayoutEffect`) is triggered at two moments:
+
+- Mount: Render → Commit DOM → Browser paints → Run effect().
+
+- Re-render (dependencies changed): Render → Commit DOM → Browser paints → Run previous cleanup() → Run new effect().
+
+- Re-render (dependencies unchanged): Render → Commit DOM → Browser paints → Skip both cleanup and effect.
+
+- Unmount: Run last cleanup() → Remove DOM nodes.
+## In React, a re-render is triggered when state is updated via a hook's setter function. Since useEffect handles side effects outside the rendering phase, does calling a state setter inside useEffect also trigger a re-render?
+`useEffect` itself has no built-in setter, so registering or running an effect without calling a state setter does not trigger a re-render. However, calling a `setState` function from inside that effect callback still triggers a re-render
+
+`useEffect` (the hook itself): Just a scheduler. It stores (`effectFn`, `cleanupFn`, `deps`) in React's fiber hook list. Mount, unmount, dependency changes, and running the effect body do not enqueue a render by themselves.
+
+# Custom Hooks
+They're reusable functions that let you share logic across multiple components. 
+
+# Event system's chain of responsibility
+1. The Browser (DOM / Web API): Detects the user action (typing, clicking, tabbing into the input), creates a native event (e.g., Event / InputEvent / FocusEvent), and dispatches it through the DOM tree.
+
+2. React's Root Event Listener / Reconciler: Intercepts the native event at the root container, maps the event type to the corresponding Fiber handler(s) (onChange, onFocus), and constructs a SyntheticEvent wrapper (e1 for change, e2 for focus).
+
+3. Your Component Function: Receives that object as argument 0(the very first argument)—and you can name the parameter anything (e, e1, event, changeEvt).
+
+# Aren't `"use client"` and `"use server"` direct counterparts?
+Where they do act as a pair is as network-boundary directives pointing in opposite directions, not as component-type switches:
+
+- "use client" crosses from Server → Client. Placed at the top of a file, it tells the bundler: "From this import onward, ship this code to the browser so it can run interactively." It defines Client Components.
+
+- "use server" crosses from Client → Server. Placed at the top of an actions file or inside an async function, it tells the bundler: "Keep this function on the server and hand the client a reference/stub so it can call it back over the network." It defines Server Functions (Server Actions).
+
+Think of them as two different kinds of doors rather than an on/off switch: "use client" lets the server render an interactive widget in the browser; "use server" lets the browser knock on a specific server function.
