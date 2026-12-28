@@ -18,29 +18,29 @@ plugins:
   - timetoread:
       wpm: 190
   - tags:
-      tags_file: tags.md  # 指定存储标签列表的文件
+      tags_file: tags.md # 指定存储标签列表的文件
   - blog:
-      blog_dir: docs 
+      blog_dir: docs
       post_date_format: MM/dd/yyyy
-      archive: true 
+      archive: true
       archive_format: yyyy年MM月
-
-      
 
 markdown_extensions:
   - footnotes
   - toc:
-      slugify: !!python/name:pymdownx.slugs.uslugify  # 支持 Unicode (中文)
       permalink: true
-  - attr_list  # 开启方案一所需的手动属性功能
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - attr_list # 开启方案一所需的手动属性功能
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.tasklist:
-      custom_checkbox: true  # Optional: Makes checkboxes look better
+      custom_checkbox: true # Optional: Makes checkboxes look better
       clickable_checkbox: true # Allows users to toggle them (UI only)
   - admonition
-  - pymdownx.details  # 如果需要使用 ??? 折叠功能
+  - pymdownx.details # 如果需要使用 ??? 折叠功能
   - pymdownx.superfences # 支持在 Callout 中嵌套代码块
 
 extra_javascript:
@@ -51,7 +51,7 @@ extra_css:
 extra:
   analytics:
     provider: google
-    property: G-JFRYG5996E  # 这里填写你的衡量 ID
+    property: G-JFRYG5996E # 这里填写你的衡量 ID
   comments:
     provider: giscus
     options:
