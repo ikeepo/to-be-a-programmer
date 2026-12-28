@@ -7,6 +7,7 @@ uv python list  # The avaiable Python versions managed by `uv`
 uv pip install . # from pyproject.yaml [dependencies]
 uv pip list
 uv run # select a python version based on requires-python in pyproject.yaml or python-version file
+uv remove package # --dev for dev group
 ```
 
 ## Configuration
