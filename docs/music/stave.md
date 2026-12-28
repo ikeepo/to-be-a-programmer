@@ -45,3 +45,7 @@ Natural half steps (no black key between them):
 `E` to `F` (1 semitone)
 
 `B` to `C` (1 semitone)
+
+# [Quarter note](https://en.wikipedia.org/wiki/Quarter_note) / Crotchet
+
+A quarter note (AmE) or crotchet (BrE) (/ˈkrɒtʃɪt/) is a musical note played for one quarter of the duration of a whole note (or semibreve). Quarter notes are notated with a filled-in oval note head and a straight, flagless stem.
