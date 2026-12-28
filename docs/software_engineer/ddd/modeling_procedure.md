@@ -35,7 +35,7 @@ This can turn workflow into a clean, end-to-end traceability pipeline.
 ```mermaid
 flowchart TD
     subgraph Visual["Visual Layer (Discovery)"]
-        ICON["DDD Toolbox Icon<br/>Aggregate: RoofInspection"]
+        ICON["DDD Toolbox Icon<br/>Aggregate: HouseInspection"]
     end
 
     subgraph Spec["Specification Layer (Requirements)"]
@@ -43,7 +43,7 @@ flowchart TD
     end
 
     subgraph Code["Implementation Layer (Verification)"]
-        SRC["Source Code<br/>class RoofInspection"]
+        SRC["Source Code<br/>class HouseInspection"]
         TST["Unit Tests<br/>test_inv_001"]
     end
 
