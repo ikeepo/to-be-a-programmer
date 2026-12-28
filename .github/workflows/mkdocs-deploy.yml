@@ -1,11 +1,11 @@
 name: Deploy Mkdocs
-on: 
+on:
   push:
     branches:
       - master
 
 permissions:
-  contents: write  # 需要为GITHUB_TOKEN开启写入权限
+  contents: write # 需要为GITHUB_TOKEN开启写入权限
 
 jobs:
   deploy:
@@ -19,7 +19,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.x'
+          python-version: "3.x"
 
       - name: Install dependencies
         run: |
@@ -32,6 +32,7 @@ jobs:
           pip install mkdocs-get-deps          # 如果有其他插件（如 mkdocs-static-i18n），也写在这里
           pip install mkdocs-video          # 如果有其他插件（如 mkdocs-static-i18n），也写在这里
           pip install mkdocs-timetoread-plugin 
+          pip install pymdown-extensions
 
       - name: Deploy to GitHub Pages
         run: |
