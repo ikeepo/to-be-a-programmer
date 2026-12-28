@@ -16,7 +16,7 @@ From this perspective, a better solution is not create a new protocol like conte
 
 ## 1.2 [JHipster Domain Language](https://www.jhipster.tech/jdl/intro) (JDL)
 
-A lightweight, text-based modeling language where you define your domain entities, enums, fields, and relationships (OneToMany, ManyToOne, etc.) in a single .jdl file. and can see the UML immeriately in [JDL Studio](https://github.com/jhipster/jdl-studio/)
+A lightweight, text-based modeling language where you define your domain entities, enums, fields, and relationships (OneToMany, ManyToOne, etc.) in a single .jdl file. and can see the UML immeriately in [JDL Studio](https://github.com/jhipster/jdl-studio/) which is inspired by [nomnoml](https://github.com/skanaar/nomnoml)
 
 ## 1.3 [ddd-toolbox](https://github.com/poulainpi/ddd-toolbox)
 

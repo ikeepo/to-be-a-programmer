@@ -41,10 +41,10 @@ markdown_extensions:
       clickable_checkbox: true # Allows users to toggle them (UI only)
   - admonition
   - pymdownx.details # 如果需要使用 ??? 折叠功能
-  - pymdownx.superfences # 支持在 Callout 中嵌套代码块
+  - pymdownx.superfences: # 支持在 Callout 中嵌套代码块
       custom_fences:
-        - name: mermaid 
-          class: mermaid 
+        - name: mermaid
+          class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 extra_javascript:
